@@ -42,7 +42,7 @@ To be documented as it is built. See docs/architecture/.
 
 | Day | Milestone | Status |
 |---|---|---|
-| 1 | Environment discovery and project scaffold | In progress |
+| 1 | Environment discovery and project scaffold | Complete |
 | 2 | Tailscale architecture and install in WSL2 | Planned |
 | 3 | Tailnet topology, naming, tags, MagicDNS | Planned |
 | 4 | Subnet routing | Planned |

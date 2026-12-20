@@ -16,4 +16,3 @@
 ## Open items
 
 - Install kubectl in WSL before Day 8.
-- Create the GitHub repository and push.
