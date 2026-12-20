@@ -1,0 +1,34 @@
+# Project progress
+
+Only verified, completed work is recorded here.
+
+## Status
+
+Day 1 of 14 (planned). Current milestone: Day 1, environment discovery and project scaffold.
+
+## Completed checkpoints
+
+| Day | Checkpoint | Commit |
+|---|---|---|
+| 1 | Project directory structure | 2ffd307 |
+| 1 | Gitignore for secrets and local state | 6c91ead |
+| 1 | README with objectives, scope, milestone plan | 21db17f |
+| 1 | Verified environment baseline | e2817b2 |
+| 1 | kind network subnet recorded | 20e43fb |
+
+## Verification results
+
+- WSL2: Ubuntu 24.04.4, systemd enabled, NAT networking, /dev/net/tun present.
+- Docker: engine 29.10.1 reachable from WSL after the Docker Desktop engine was started.
+- kind: one cluster (homelab, single node), API server bound to 127.0.0.1.
+- Repository: initialized at the project root, branch main, 5 commits.
+
+## Known issues
+
+- kubectl is not installed in WSL (needed from Day 8).
+- No GitHub remote configured yet.
+- WSL has 3.8 GiB RAM, which limits how much we can run at once.
+
+## Upcoming milestones
+
+See the milestone table in README.md. Next: Day 2, Tailscale architecture and install in WSL2.
