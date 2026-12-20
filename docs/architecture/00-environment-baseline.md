@@ -29,10 +29,17 @@ Verified on 2026-12-20 from the actual machine. Nothing here is assumed.
 
 - The first Docker check failed because the Docker Desktop engine was not running. After it was started, docker and kind worked from WSL.
 - Other workloads already run in Docker. They are out of scope and must not be disturbed.
-- Existing Docker network subnets are still to be recorded before planning subnet routing.
 
 ## Constraints that shape the design
 
 - One physical machine: any second node on this host is simulated distribution.
 - WSL2 NAT means the WSL subnet is not stable and must never be hardcoded.
 - RAM is limited (3.8 GiB), so extra containers and clusters need care.
+
+## Docker networks
+
+| Network | Subnet |
+|---|---|
+| kind | 172.19.0.0/16 and fc00:f853:ccd:e793::/64 |
+
+The kind subnet is the candidate for subnet routing. It is assigned by Docker and can change if the network is recreated, so it must be re-verified before use. The other networks (bridge, deploy_default, infra_default, punya_default) are not part of the routing plan and are not recorded.
