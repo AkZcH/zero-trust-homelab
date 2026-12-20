@@ -44,10 +44,10 @@ To be documented as it is built. See docs/architecture/.
 |---|---|---|
 | 1 | Environment discovery and project scaffold | Complete |
 | 2 | Tailscale architecture and install in WSL2 | Complete |
-| 3 | Tailnet topology, naming, tags, MagicDNS | Planned |
+| 3 | Tailnet topology, naming, MagicDNS | Complete |
 | 4 | Subnet routing | Planned |
 | 5 | Tailscale SSH | Planned |
-| 6 | Zero-trust baseline, policy as code | Planned |
+| 6 | Zero-trust baseline, tags, policy as code | Planned |
 | 7 | Segmentation scenarios | Planned |
 | 8 | Kubernetes private API access | Planned |
 | 9 | Kubernetes private services and DNS | Planned |
