@@ -1,0 +1,21 @@
+services:
+  router-kind:
+    image: tailscale/tailscale:stable
+    container_name: ts-router-kind
+    hostname: router-kind
+    environment:
+      - TS_HOSTNAME=router-kind
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_ROUTES=172.19.0.0/16
+    volumes:
+      - ts-router-kind-state:/var/lib/tailscale
+    networks:
+      - kind
+    restart: unless-stopped
+
+volumes:
+  ts-router-kind-state:
+
+networks:
+  kind:
+    external: true
