@@ -6,6 +6,8 @@
 |---|---|---|---|
 | lab-wsl | Lab host (WSL2 on the laptop) | Linux | Home network, behind WSL NAT and a router NAT |
 | phone-oneplus | Remote client | Android | Mobile data |
+| tab-galaxy | Remote client | Android | Varies |
+| router-kind | Subnet router for the kind network | Linux (container) | Docker Desktop, kind network |
 
 ## Naming convention
 
