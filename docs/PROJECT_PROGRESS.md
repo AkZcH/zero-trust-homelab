@@ -4,7 +4,7 @@ Only verified, completed work is recorded here.
 
 ## Status
 
-Day 4 complete. Next milestone: Day 5, Tailscale SSH.
+Day 5 complete. Next milestone: Day 6, zero-trust baseline, tags and policy as code.
 
 ## Completed checkpoints
 
@@ -21,6 +21,7 @@ Day 4 complete. Next milestone: Day 5, Tailscale SSH.
 | 4 | Containerized subnet router for the kind network | 72c852f |
 | 4 | Subnet routing design documented | 962d630 |
 | 4 | Incident reports for the router restart loop and control stalls | fa3c369 |
+| 5 | Tailscale SSH enabled, phone client set up, verified and documented | 5863f5e |
 
 ## Verification results
 
@@ -32,6 +33,7 @@ Day 4 complete. Next milestone: Day 5, Tailscale SSH.
 - Network path: UDP works, NAT mapping varies by destination, nearest DERP is Mumbai (24 ms).
 - Phone node phone-oneplus joined. A page served from lab-wsl on its tailnet address was fetched from the phone (HTTP 200), relayed via DERP Mumbai. MagicDNS resolves short names from WSL.
 - Subnet routing: router-kind (a container on the kind Docker network) advertises the kind subnet, and tab-galaxy reached the kind API server version endpoint through it (Kubernetes v1.34.0). Advertising from lab-wsl was tried first, found unreachable from Ubuntu, and withdrawn.
+- Tailscale SSH: enabled on lab-wsl. phone-oneplus connected with ssh akshat@lab-wsl without a key or password. The server log shows access granted to the Tailscale account and an audit line. Nothing listens on port 22 in WSL.
 
 ## Known issues
 
@@ -41,6 +43,7 @@ Day 4 complete. Next milestone: Day 5, Tailscale SSH.
 - lab-wsl intermittently loses its control connection (open, see incidents/).
 - Every tailnet device can reach the whole kind subnet until grants are applied (Days 6 and 7).
 - The router needs a safe unattended login method (auth key kept outside the repo).
+- Any of my devices can SSH to lab-wsl as a normal user until policy rules restrict it (Days 6 and 7).
 - Tailscale on the Windows side has not been checked yet.
 
 ## Upcoming milestones

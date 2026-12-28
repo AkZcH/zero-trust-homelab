@@ -46,7 +46,7 @@ To be documented as it is built. See docs/architecture/.
 | 2 | Tailscale architecture and install in WSL2 | Complete |
 | 3 | Tailnet topology, naming, MagicDNS | Complete |
 | 4 | Subnet routing | Complete |
-| 5 | Tailscale SSH | Planned |
+| 5 | Tailscale SSH | Complete |
 | 6 | Zero-trust baseline, tags, policy as code | Planned |
 | 7 | Segmentation scenarios | Planned |
 | 8 | Kubernetes private API access | Planned |
