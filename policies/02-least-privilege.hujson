@@ -1,0 +1,42 @@
+// Stage B: least-privilege grants, replaces allow-all.
+{
+	"tagOwners": {
+		"tag:lab-host":      ["autogroup:admin"],
+		"tag:subnet-router": ["autogroup:admin"],
+	},
+
+	"grants": [
+		// Members -> lab host: SSH only.
+		{"src": ["autogroup:member"], "dst": ["tag:lab-host"], "ip": ["tcp:22"]},
+		// Members -> kind network via router-kind: Kubernetes API only.
+		{"src": ["autogroup:member"], "dst": ["172.19.0.0/16"], "ip": ["tcp:6443"]},
+	],
+
+	"ssh": [
+		{
+			"action": "check",
+			"src":    ["autogroup:member"],
+			"dst":    ["tag:lab-host"],
+			"users":  ["autogroup:nonroot"],
+		},
+	],
+
+	// Sources: 100.87.109.79 = phone-oneplus, 100.81.156.126 = tab-galaxy,
+	// 100.95.96.33 = lab-wsl, 100.117.187.27 = router-kind.
+	"tests": [
+		{
+			"src":    "100.87.109.79",
+			"accept": ["100.95.96.33:22", "172.19.0.2:6443"],
+			"deny":   ["100.95.96.33:8080", "172.19.0.2:80", "100.117.187.27:22"],
+		},
+		{
+			"src":    "100.81.156.126",
+			"accept": ["100.95.96.33:22", "172.19.0.2:6443"],
+			"deny":   ["100.95.96.33:8080", "172.19.0.2:80"],
+		},
+		{
+			"src":  "100.95.96.33",
+			"deny": ["100.87.109.79:22", "172.19.0.2:6443"],
+		},
+	],
+}
