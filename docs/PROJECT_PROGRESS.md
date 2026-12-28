@@ -4,7 +4,7 @@ Only verified, completed work is recorded here.
 
 ## Status
 
-Day 5 complete. Next milestone: Day 6, zero-trust baseline, tags and policy as code.
+Day 6 complete. Next milestone: Day 7, segmentation scenarios.
 
 ## Completed checkpoints
 
@@ -22,6 +22,10 @@ Day 5 complete. Next milestone: Day 6, zero-trust baseline, tags and policy as c
 | 4 | Subnet routing design documented | 962d630 |
 | 4 | Incident reports for the router restart loop and control stalls | fa3c369 |
 | 5 | Tailscale SSH enabled, phone client set up, verified and documented | 5863f5e |
+| 6 | Default tailnet policy backed up as rollback baseline | 6f5c218 |
+| 6 | Tags defined and tagged-host SSH rule | 2f6f248 |
+| 6 | Least-privilege grants and policy tests replace allow-all | 1c9d754 |
+| 6 | Zero-trust policy architecture documented | 5eb3490 |
 
 ## Verification results
 
@@ -34,6 +38,7 @@ Day 5 complete. Next milestone: Day 6, zero-trust baseline, tags and policy as c
 - Phone node phone-oneplus joined. A page served from lab-wsl on its tailnet address was fetched from the phone (HTTP 200), relayed via DERP Mumbai. MagicDNS resolves short names from WSL.
 - Subnet routing: router-kind (a container on the kind Docker network) advertises the kind subnet, and tab-galaxy reached the kind API server version endpoint through it (Kubernetes v1.34.0). Advertising from lab-wsl was tried first, found unreachable from Ubuntu, and withdrawn.
 - Tailscale SSH: enabled on lab-wsl. phone-oneplus connected with ssh akshat@lab-wsl without a key or password. The server log shows access granted to the Tailscale account and an audit line. Nothing listens on port 22 in WSL.
+- Zero-trust policy: lab-wsl and router-kind are tagged; only SSH (tcp 22) to lab-wsl and the Kubernetes API (tcp 6443) on the kind subnet are allowed. Verified from the phone: both allowed flows work, and lab-wsl:8080 and 172.19.0.2:80 time out.
 
 ## Known issues
 
@@ -41,11 +46,11 @@ Day 5 complete. Next milestone: Day 6, zero-trust baseline, tags and policy as c
 - WSL has 3.8 GiB RAM, which limits how much we can run at once.
 - No direct path to the phone could be established. Cause (laptop side or carrier side) is untested.
 - lab-wsl intermittently loses its control connection (open, see incidents/).
-- Every tailnet device can reach the whole kind subnet until grants are applied (Days 6 and 7).
+- Access is least-privilege per role, but all members are treated alike; finer segmentation scenarios come on Day 7.
 - The router needs a safe unattended login method (auth key kept outside the repo).
-- Any of my devices can SSH to lab-wsl as a normal user until policy rules restrict it (Days 6 and 7).
+- Tagged servers (lab-wsl, router-kind) have key expiry disabled by default; decide whether to keep that.
 - Tailscale on the Windows side has not been checked yet.
 
 ## Upcoming milestones
 
-See the milestone table in README.md. Next: Day 2, Tailscale architecture and install in WSL2.
+See the milestone table in README.md. Next: Day 7, segmentation scenarios.

@@ -47,7 +47,7 @@ To be documented as it is built. See docs/architecture/.
 | 3 | Tailnet topology, naming, MagicDNS | Complete |
 | 4 | Subnet routing | Complete |
 | 5 | Tailscale SSH | Complete |
-| 6 | Zero-trust baseline, tags, policy as code | Planned |
+| 6 | Zero-trust baseline, tags, policy as code | Complete |
 | 7 | Segmentation scenarios | Planned |
 | 8 | Kubernetes private API access | Planned |
 | 9 | Kubernetes private services and DNS | Planned |
