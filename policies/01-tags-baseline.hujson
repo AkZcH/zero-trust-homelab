@@ -1,0 +1,26 @@
+// Stage A: define tags only. Behavior unchanged (allow-all grant kept).
+{
+	"tagOwners": {
+		"tag:lab-host":      ["autogroup:admin"],
+		"tag:subnet-router": ["autogroup:admin"],
+	},
+
+	"grants": [
+		{"src": ["*"], "dst": ["*"], "ip": ["*"]},
+	],
+
+	"ssh": [
+		{
+			"action": "check",
+			"src":    ["autogroup:member"],
+			"dst":    ["autogroup:self"],
+			"users":  ["autogroup:nonroot", "root"],
+		},
+		{
+			"action": "check",
+			"src":    ["autogroup:member"],
+			"dst":    ["tag:lab-host"],
+			"users":  ["autogroup:nonroot"],
+		},
+	],
+}
