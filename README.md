@@ -48,7 +48,7 @@ To be documented as it is built. See docs/architecture/.
 | 4 | Subnet routing | Complete |
 | 5 | Tailscale SSH | Complete |
 | 6 | Zero-trust baseline, tags, policy as code | Complete |
-| 7 | Segmentation scenarios | Planned |
+| 7 | Segmentation scenarios | Complete |
 | 8 | Kubernetes private API access | Planned |
 | 9 | Kubernetes private services and DNS | Planned |
 | 10 | Failure engineering I | Planned |

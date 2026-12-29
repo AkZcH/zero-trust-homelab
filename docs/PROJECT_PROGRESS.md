@@ -4,7 +4,7 @@ Only verified, completed work is recorded here.
 
 ## Status
 
-Day 6 complete. Next milestone: Day 7, segmentation scenarios.
+Day 7 complete. Next milestone: Day 8, Kubernetes private API access.
 
 ## Completed checkpoints
 
@@ -26,6 +26,10 @@ Day 6 complete. Next milestone: Day 7, segmentation scenarios.
 | 6 | Tags defined and tagged-host SSH rule | 2f6f248 |
 | 6 | Least-privilege grants and policy tests replace allow-all | 1c9d754 |
 | 6 | Zero-trust policy architecture documented | 5eb3490 |
+| 6 | Day 6 log and progress update | 1e1ebce |
+| 7 | Tablet segmented as a limited client (Kubernetes API only) | 86f1df3 |
+| 7 | Correction of the key expiry claim in the Day 6 docs | b89732f |
+| 7 | Device segmentation documented | 0ae7b65 |
 
 ## Verification results
 
@@ -39,6 +43,7 @@ Day 6 complete. Next milestone: Day 7, segmentation scenarios.
 - Subnet routing: router-kind (a container on the kind Docker network) advertises the kind subnet, and tab-galaxy reached the kind API server version endpoint through it (Kubernetes v1.34.0). Advertising from lab-wsl was tried first, found unreachable from Ubuntu, and withdrawn.
 - Tailscale SSH: enabled on lab-wsl. phone-oneplus connected with ssh akshat@lab-wsl without a key or password. The server log shows access granted to the Tailscale account and an audit line. Nothing listens on port 22 in WSL.
 - Zero-trust policy: lab-wsl and router-kind are tagged; only SSH (tcp 22) to lab-wsl and the Kubernetes API (tcp 6443) on the kind subnet are allowed. Verified from the phone: both allowed flows work, and lab-wsl:8080 and 172.19.0.2:80 time out.
+- Segmentation: tab-galaxy (tag:viewer-client) reaches the Kubernetes API but times out on lab-wsl:22; phone-oneplus connects to lab-wsl:22.
 
 ## Known issues
 
@@ -46,11 +51,11 @@ Day 6 complete. Next milestone: Day 7, segmentation scenarios.
 - WSL has 3.8 GiB RAM, which limits how much we can run at once.
 - No direct path to the phone could be established. Cause (laptop side or carrier side) is untested.
 - lab-wsl intermittently loses its control connection (open, see incidents/).
-- Access is least-privilege per role, but all members are treated alike; finer segmentation scenarios come on Day 7.
+- Access is segmented per device class (phone full, tablet API-only). Per-user segmentation is not exercised because the tailnet has one user.
 - The router needs a safe unattended login method (auth key kept outside the repo).
 - Key expiry stays on for tagged devices (about 6 months on lab-wsl, router-kind, tab-galaxy). Tagged servers need an unattended re-auth method; expired-key behavior is to be tested in the failure-engineering days.
 - Tailscale on the Windows side has not been checked yet.
 
 ## Upcoming milestones
 
-See the milestone table in README.md. Next: Day 7, segmentation scenarios.
+See the milestone table in README.md. Next: Day 8, Kubernetes private API access.
