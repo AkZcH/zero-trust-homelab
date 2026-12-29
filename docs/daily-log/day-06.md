@@ -21,8 +21,8 @@ Replace the default allow-all tailnet policy with least-privilege rules kept in 
 - `lab-wsl` kept showing the old owner until `tailscaled` was restarted. Likely the
   open control-stall incident (stale view of control updates).
 - `router-kind` updated its tag display within minutes; `lab-wsl` took longer.
-- Tagged devices lose user ownership and key expiry is disabled by default. This
-  differs from the Day 2 choice to keep expiry on.
+- Tagged devices lose user ownership. I expected key expiry to switch off on tagging;
+  it did not (checked on Day 7: lab-wsl and router-kind kept a ~6 month expiry).
 
 ## Commits
 - 6f5c218 back up default policy

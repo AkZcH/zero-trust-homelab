@@ -48,7 +48,7 @@ Day 6 complete. Next milestone: Day 7, segmentation scenarios.
 - lab-wsl intermittently loses its control connection (open, see incidents/).
 - Access is least-privilege per role, but all members are treated alike; finer segmentation scenarios come on Day 7.
 - The router needs a safe unattended login method (auth key kept outside the repo).
-- Tagged servers (lab-wsl, router-kind) have key expiry disabled by default; decide whether to keep that.
+- Key expiry stays on for tagged devices (about 6 months on lab-wsl, router-kind, tab-galaxy). Tagged servers need an unattended re-auth method; expired-key behavior is to be tested in the failure-engineering days.
 - Tailscale on the Windows side has not been checked yet.
 
 ## Upcoming milestones

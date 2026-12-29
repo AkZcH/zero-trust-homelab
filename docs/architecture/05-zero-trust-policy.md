@@ -57,9 +57,10 @@ Paste `policies/01-tags-baseline.hujson` (allow-all kept, tags defined) or
 and save. Tags can stay attached; they are inert under allow-all.
 
 ## Trade-offs and notes
-- Tagged devices lose user ownership and their key expiry is disabled by default.
-  This differs from the Day 2 choice to keep expiry on for `lab-wsl`. Accepted for
-  servers; revisit in the failure-engineering days.
+- Tagged devices lose user ownership. Key expiry was expected to switch off when
+  tagging, but in the console lab-wsl, router-kind and tab-galaxy all kept an expiry
+  date about 6 months out after tagging (checked 2026-12-29). Expiry stays on, so
+  tagged servers will need an unattended re-auth method before their keys expire.
 - `lab-wsl` showed a stale view of its own tags until `tailscaled` was restarted.
   This matches the open control-stall incident (`incidents/2026-12-22-...`).
 - Policy tests use device IPs as sources to keep personal emails out of the repo.
