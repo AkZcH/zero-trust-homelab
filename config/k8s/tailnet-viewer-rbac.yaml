@@ -1,0 +1,46 @@
+# Read-only identity for clients that reach the API over the tailnet.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: homelab-access
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tailnet-viewer
+  namespace: homelab-access
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: tailnet-node-reader
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: tailnet-viewer-view
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: view
+subjects:
+  - kind: ServiceAccount
+    name: tailnet-viewer
+    namespace: homelab-access
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: tailnet-viewer-nodes
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: tailnet-node-reader
+subjects:
+  - kind: ServiceAccount
+    name: tailnet-viewer
+    namespace: homelab-access
